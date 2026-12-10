@@ -98,7 +98,8 @@ connections are read only, and each read appears in that organisation's Activity
   (nvd.nist.gov) or FIRST EPSS (api.first.org), by CVE id, product and version only. It never sends
   organisation names, PC names, user names or IP addresses.
 - **Privacy policy:** https://magensec.app/terms#privacy (see "AI Assistant Connections").
-- **Unattended jobs** can use an organisation API key instead of a sign-in (MagenSec app → Rules →
-  Assistant connections), where owners can also revoke any connection.
+- **Sign-in only:** this plugin signs in through your browser (OAuth) and reads nothing from your
+  computer. Owners can see and revoke every assistant connection in the MagenSec app (Rules →
+  Assistant connections).
 - **Support:** support@magensec.app, including security concerns. Plugin issues can also be opened at
   https://github.com/XenoCraftLabs/MAGI-Connect/issues.
