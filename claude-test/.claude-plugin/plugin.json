@@ -6,6 +6,8 @@
     "name": "XenoCraft Labs"
   },
   "homepage": "https://github.com/XenoCraftLabs/MAGI-Connect",
+  "repository": "https://github.com/XenoCraftLabs/MAGI-Connect",
+  "documentationUrl": "https://github.com/XenoCraftLabs/MAGI-Connect/blob/main/claude/README.md",
   "keywords": [
     "agentic-ai",
     "ai-security-officer",
