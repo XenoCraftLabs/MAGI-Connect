@@ -1,0 +1,21 @@
+{
+  "name": "magensec",
+  "owner": {
+    "name": "XenoCraft Labs"
+  },
+  "metadata": {
+    "description": "MAGI, MagenSec's agentic AI Security Officer, for Claude."
+  },
+  "plugins": [
+    {
+      "name": "magensec",
+      "source": "./claude",
+      "description": "MAGI, MagenSec's agentic AI Security Officer, in Claude: dashboards, threat watch, recommendations, approvals, organisation switching and SIEM onboarding."
+    },
+    {
+      "name": "magensec-test",
+      "source": "./claude-test",
+      "description": "TEST ENVIRONMENT (XenoCraft staff only): the MagenSec plugin connected to MagenSec Test instead of production. The working copy that magensec is promoted from."
+    }
+  ]
+}

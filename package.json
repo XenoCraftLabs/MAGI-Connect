@@ -1,0 +1,11 @@
+{
+  "name": "magi-connect",
+  "private": true,
+  "description": "Build, try and publish the MAGI Claude plugin. The tool is build.ps1; see README.md.",
+  "scripts": {
+    "build": "pwsh -NoProfile -File build.ps1 build",
+    "promote": "pwsh -NoProfile -File build.ps1 promote",
+    "check": "pwsh -NoProfile -File build.ps1 check",
+    "status": "pwsh -NoProfile -File build.ps1 status"
+  }
+}

@@ -1,0 +1,4 @@
+# Upload bundles built by build.ps1, hand-made ones, and build logs.
+dist/
+*.zip
+logs/

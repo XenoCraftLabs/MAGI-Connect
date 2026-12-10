@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "magensec-test": {
+      "type": "http",
+      "url": "https://test-portal.magensec.app/mcp"
+    }
+  }
+}

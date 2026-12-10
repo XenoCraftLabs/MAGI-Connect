@@ -1,0 +1,3 @@
+# Plugin files are LF everywhere, so scripts/plugin.mjs writes exactly what Git stores.
+* text=auto eol=lf
+*.png binary
