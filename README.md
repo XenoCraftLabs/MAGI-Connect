@@ -44,6 +44,10 @@ customer data belong in this repository.
 
 Read [DEVELOPING.md](DEVELOPING.md) first.
 
+## Support
+
+support@magensec.app, or open an issue in this repository.
+
 ## Licence
 
 The contents of this repository are under the [MIT licence](LICENSE). It covers these plugin

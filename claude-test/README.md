@@ -100,4 +100,5 @@ connections are read only, and each read appears in that organisation's Activity
 - **Privacy policy:** https://magensec.app/terms#privacy (see "AI Assistant Connections").
 - **Unattended jobs** can use an organisation API key instead of a sign-in (MagenSec app → Rules →
   Assistant connections), where owners can also revoke any connection.
-- **Questions:** open an issue at https://github.com/XenoCraftLabs/MAGI-Connect/issues.
+- **Support:** support@magensec.app, including security concerns. Plugin issues can also be opened at
+  https://github.com/XenoCraftLabs/MAGI-Connect/issues.
