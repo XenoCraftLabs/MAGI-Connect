@@ -1,9 +1,11 @@
 {
   "name": "magensec",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "MAGI, MagenSec's agentic AI Security Officer, extended with Claude. MAGI reads your evidence once, ranks the risk, adds public threat intelligence, recommends fixes for a person to approve, and checks they worked.",
   "author": {
-    "name": "XenoCraft Labs"
+    "name": "XenoCraft Labs",
+    "email": "support@magensec.app",
+    "url": "https://magensec.app"
   },
   "homepage": "https://github.com/XenoCraftLabs/MAGI-Connect",
   "repository": "https://github.com/XenoCraftLabs/MAGI-Connect",

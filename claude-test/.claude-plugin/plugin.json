@@ -1,6 +1,6 @@
 {
   "name": "magensec-test",
-  "version": "0.3.3-dev.0",
+  "version": "0.3.4-dev.0",
   "description": "TEST ENVIRONMENT (XenoCraft staff only). MAGI, MagenSec's agentic AI Security Officer, extended with Claude. MAGI reads your evidence once, ranks the risk, adds public threat intelligence, recommends fixes for a person to approve, and checks they worked.",
   "author": {
     "name": "XenoCraft Labs",
