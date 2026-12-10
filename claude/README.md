@@ -82,7 +82,18 @@ connections are read only, and each read appears in that organisation's Activity
 
 ## Privacy and support
 
-The plugin connects only to `https://portal.magensec.app/mcp`. MagenSec's privacy policy:
-https://magensec.app/terms#privacy. Unattended jobs can use an organisation API key instead of a
-sign-in (MagenSec app → Rules → Assistant connections). Questions: open an issue at
-https://github.com/XenoCraftLabs/MAGI-Connect/issues.
+- **Connector:** the plugin talks only to its MagenSec connector, `https://portal.magensec.app/mcp`.
+  What MAGI reads there (device names, software, vulnerabilities, threats, decisions) goes to Claude
+  to answer you.
+- **What MagenSec stores:** only what you ask MAGI to record (saved reports, triage notes, business
+  profile answers, proposed fixes, and approvals where your organisation allows them), under your
+  name, shown in the organisation's Activity Log. MagenSec does not receive the rest of the
+  conversation.
+- **Outside lookups:** the osint-enrichment skill may make up to two public web lookups per request,
+  to CISA's Known Exploited Vulnerabilities catalogue, the vendor's advisory, NVD
+  (nvd.nist.gov) or FIRST EPSS (api.first.org), by CVE id, product and version only. It never sends
+  organisation names, PC names, user names or IP addresses.
+- **Privacy policy:** https://magensec.app/terms#privacy (see "AI Assistant Connections").
+- **Unattended jobs** can use an organisation API key instead of a sign-in (MagenSec app → Rules →
+  Assistant connections), where owners can also revoke any connection.
+- **Questions:** open an issue at https://github.com/XenoCraftLabs/MAGI-Connect/issues.
