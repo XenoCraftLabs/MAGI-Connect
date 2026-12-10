@@ -130,6 +130,13 @@ the log in `logs/` has the deploy output.
   them for the listing; Claude Code ignores them).
 - Quote every frontmatter `description` in commands and skills; the directory flags values YAML
   could misread (for example ones containing `: `).
+- The directory policy refuses web addresses, domains, emails, install or download words,
+  package-manager and shell commands, `$VARIABLES` (other than `$ARGUMENTS`) and settings-file
+  names in commands and skills. Only the plugin's README.md, plugin.json and .mcp.json may hold
+  addresses. `scripts/plugin.mjs` refuses such text on promote and check, so a refusal shows up
+  locally first. Name sources ("CISA's Known Exploited Vulnerabilities catalogue") instead of
+  linking them. Version 0.3.4 was refused for addresses in two skills; 0.3.5 removed them.
+- The credential check reads "pass `x`" as a password: write "set `organisation` to …".
 - The name `magi` was refused as too close to the existing `mabl`; the plugin is `magensec`.
 - Questions: directory@anthropic.com.
 

@@ -104,12 +104,39 @@ function build(from, to) {
       }
     }
   }
+  directoryText(files);
   const mcp = files.get(".mcp.json")?.toString("utf8") ?? "";
   const servers = Object.keys(JSON.parse(mcp || "{}").mcpServers ?? {});
   if (!mcp.includes(to.mcp) || mcp.includes(from.mcp) || servers.join() !== to.server) {
     throw new Error(`${from.dir}/.mcp.json must have one server, "${from.server}", at ${from.mcp}; update scripts/plugin.mjs if the connector moved.`);
   }
   return files;
+}
+
+// The directory's policy check refuses web addresses, emails, install or download steps, shell and
+// package-manager commands, $VARIABLES and settings-file names in a plugin's skills and commands.
+// Only README.md and LICENSE at the plugin root, plugin.json and .mcp.json may hold addresses.
+const DIRECTORY_TEXT = [
+  [/https?:\/\/|www\./i, "a web address"],
+  [/\b[a-z0-9-]+(\.[a-z0-9-]+)*\.(com|org|gov|app|io|net|dev|ai|co|uk|in)\b/i, "a domain"],
+  [/[a-z0-9._%+-]+@[a-z0-9-]+\./i, "an email address"],
+  [/\b(npm|npx|pip|curl|wget|brew|winget|choco)\b/i, "a package manager or download command"],
+  [/\b(download|install(ing|ed|s)?)\b/i, "an install or download step"],
+  [/\.mcp\.json|plugin\.json|CLAUDE\.md|settings\.json/i, "a settings or credentials file name"],
+  [/\$\{|\$(?!ARGUMENTS\b)[A-Z_]{2,}/, "a variable"],
+  [/SessionStart|--allowedTools|window\.top|&#\d+;/, "a hook, option or code-like text"],
+  [/\]\([^)]*\s[^)]*\)/, "a link whose target has a space"],
+];
+function directoryText(files) {
+  const problems = [];
+  for (const [rel, bytes] of files) {
+    if (extname(rel) !== ".md" || rel === "README.md") continue;
+    const lines = bytes.toString("utf8").split("\n");
+    lines.forEach((line, i) => {
+      for (const [pattern, what] of DIRECTORY_TEXT) if (pattern.test(line)) problems.push(`${rel}:${i + 1} has ${what}: ${line.trim().slice(0, 100)}`);
+    });
+  }
+  if (problems.length) throw new Error(`The directory refuses this text outside README.md:\n  ${problems.join("\n  ")}`);
 }
 
 function write(target, files) {

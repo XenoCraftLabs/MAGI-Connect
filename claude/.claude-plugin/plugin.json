@@ -1,6 +1,6 @@
 {
   "name": "magensec",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "description": "MAGI, MagenSec's agentic AI Security Officer, extended with Claude. MAGI reads your evidence once, ranks the risk, adds public threat intelligence, recommends fixes for a person to approve, and checks they worked.",
   "author": {
     "name": "XenoCraft Labs",

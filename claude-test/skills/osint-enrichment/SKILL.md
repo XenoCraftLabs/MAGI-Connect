@@ -9,10 +9,10 @@ MagenSec already returns CVSS, CISA KEV status and EPSS for every CVE it ranks (
 
 ## Order of sources (stop when answered)
 
-1. **CISA Known Exploited Vulnerabilities** — cisa.gov/known-exploited-vulnerabilities-catalog: exploited in the wild, due date for US agencies, required action.
-2. **The vendor's own advisory** — Microsoft Security Response Center (msrc.microsoft.com/update-guide), Adobe, Google Chrome releases, Mozilla, Oracle, Zoom and so on: fixed version, workaround, whether a restart is needed.
-3. **NVD** — nvd.nist.gov/vuln/detail/<CVE>: affected versions and references, when the vendor page is unclear.
-4. **FIRST EPSS** — api.first.org/data/v1/epss?cve=<CVE>: only if MagenSec had no EPSS.
+1. **CISA's Known Exploited Vulnerabilities catalogue**: exploited in the wild, due date for US agencies, required action.
+2. **The vendor's own advisory** — the Microsoft Security Response Center update guide, Adobe, Google Chrome releases, Mozilla, Oracle, Zoom and so on: fixed version, workaround, whether a restart is needed.
+3. **NVD**, the CVE's entry in the US National Vulnerability Database: affected versions and references, when the vendor page is unclear.
+4. **FIRST EPSS**, the CVE's exploit prediction score: only if MagenSec had no EPSS.
 
 ## Rules
 
