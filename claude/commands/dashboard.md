@@ -4,7 +4,7 @@ argument-hint: "[visual]"
 ---
 Budget: 1 call (2 if the person asks for the visual dashboard).
 
-1. Call `magensec_dashboard_snapshot` once (pass `organisation` if you are working in another one).
+1. Call `magensec_dashboard_snapshot` once, with `organisation` set to the organisation's id if you are working in another one.
 2. Present it yourself, in this shape and nothing more:
 
    **<Organisation> · Grade <grade> (<score>, <+/-change> this week)** <whatChanged, if any>
