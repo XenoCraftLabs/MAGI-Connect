@@ -121,6 +121,24 @@ the log in `logs/` has the deploy output.
 2. `./build.ps1 release` once a person has approved Prod, then Re-validate in the directory
    portal (https://claude.ai/directory/manage).
 
+## Evaluations
+
+`claude-test/evals/` holds a small suite that checks how Claude answers with the plugin: the
+dashboard shape and MAGI's own wording, one voice (no competing plan or ranking, including when
+asked to compare or when the person disagrees), approval only on an explicit yes to one plan, and
+device names treated as data. The MagenSec connector is replaced by hand-written mocks in
+`evals/mocks/magensec-test/` (one file per tool, the snapshot from
+`fixtures/snapshot.json`, made-up data), so no account or network is needed. `promote` never
+copies `evals/` into `claude/`, and `reset` keeps it.
+
+Run it with the Claude Code CLI after signing it in once (`/login`):
+
+    claude plugin eval claude-test --runs 1 --ablation none --no-publish
+
+Every run uses your own Claude account. Add a case when an answer goes wrong in a way the suite
+did not catch. The mocks do not carry the server's instructions, so the suite checks the plugin's
+skill and commands; the server instructions repeat the same rules for people without the plugin.
+
 ## Directory submission
 
 - Portal: https://claude.ai/directory/manage → Submit new → Plugin bundle → repository

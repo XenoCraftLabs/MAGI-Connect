@@ -32,7 +32,7 @@ Timeline (UTC), affected PCs, what was detected, what was done, current state, l
 
 ## msp-review (kind `msp-review`)
 
-Per customer: grade trend, work done, open risks, recommended next quarter's projects with effort. End with the value delivered in numbers.
+Per customer: grade trend, work done, open risks, next quarter's projects taken from MAGI's open recommendations and deadlines, with effort. End with the value delivered in numbers.
 
 ## audit and analysis (kinds `audit`, `analysis`)
 

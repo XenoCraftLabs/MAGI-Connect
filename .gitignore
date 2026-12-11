@@ -2,3 +2,4 @@
 dist/
 *.zip
 logs/
+claude-test/evals/results/

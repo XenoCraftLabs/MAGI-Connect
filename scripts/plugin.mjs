@@ -73,11 +73,15 @@ const parseVersion = (version) => {
 };
 
 // Builds the files of `to` from the folder of `from`.
+const EVALS = "evals";
+
 function build(from, to) {
   const source = join(root, from.dir);
   const files = new Map();
   for (const path of walk(source)) {
     const rel = relative(source, path).split(sep).join("/");
+    // The eval suite is for development only: it is never promoted, published or reset.
+    if (rel.startsWith(`${EVALS}/`)) continue;
     const bytes = readFileSync(path);
     if (rel === MANIFEST) {
       const manifest = JSON.parse(lf(bytes.toString("utf8")));
@@ -141,7 +145,9 @@ function directoryText(files) {
 
 function write(target, files) {
   const dir = join(root, target.dir);
-  rmSync(dir, { recursive: true, force: true });
+  if (existsSync(dir)) {
+    for (const entry of readdirSync(dir)) if (entry !== EVALS) rmSync(join(dir, entry), { recursive: true, force: true });
+  }
   for (const [rel, bytes] of files) {
     const path = join(dir, rel);
     mkdirSync(dirname(path), { recursive: true });
