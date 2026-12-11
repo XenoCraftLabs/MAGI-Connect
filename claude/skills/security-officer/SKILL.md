@@ -51,7 +51,7 @@ Use the same shape every time, with MAGI's own wording from the snapshot:
 3. **Waiting on you**: one bullet per `decisions[].line`, then how to approve it (here, or its link).
 4. One suggested next step.
 
-Leave out a section that is empty. Use the fix-within labels exactly as written. Many people read this on a phone. Keep tables to four short columns or fewer; put reasons, evidence and links in a list under the table, never in a cell. Prefer short numbered lists for ranked risks. Keep IDs (plan ids, org ids, CVE lists) out of the text unless the person needs them for the next step.
+If a server does not send these lines yet, build them the same way from `grade`, `score`, `scoreChange7d`, `fixWithinLabel` and `why`, without rewording MAGI's deadline or reason. Leave out a section that is empty. Use the fix-within labels exactly as written. Many people read this on a phone. Keep tables to four short columns or fewer; put reasons, evidence and links in a list under the table, never in a cell. Prefer short numbered lists for ranked risks. Keep IDs (plan ids, org ids, CVE lists) out of the text unless the person needs them for the next step.
 
 ## Acting
 

@@ -7,10 +7,10 @@ Budget: 1 call (2 if the person asks for the visual dashboard).
 1. Call `magensec_dashboard_snapshot` once, with `organisation` set to the organisation's id if you are working in another one.
 2. Present it yourself, in this shape and nothing more:
 
-   **<posture.headline>** <whatChanged, if any>
+   **<posture.headline>** <whatChanged, if any> (without `headline`: <Organisation> · Grade <grade> (<score>, <+/-scoreChange7d> this week))
 
    **Fix first** — a numbered list, at most five, in the order given, one short line each:
-   `<n>. <risks[].line>` (MAGI's own wording: do not reword the deadline or the reason)
+   `<n>. <risks[].line>` (MAGI's own wording: do not reword the deadline or the reason; without `line`, write `<fixWithinLabel> · <why>`)
    (A list, not a table: it reads on a phone as well as on a desktop.)
 
    **Waiting on you** — one line per decision, its `line`. If `approveInChat` is true, end the line with "I can approve this here if you say so." If it is false, give the `approvalUrl` as a link. If no decision can be approved here and `approvals.why` says how to allow it, add that once, in one line.
