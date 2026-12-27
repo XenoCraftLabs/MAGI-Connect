@@ -207,6 +207,13 @@ function Save-ReleaseRecord([string]$Repo, [string]$Which) {
   if ($LASTEXITCODE -ne 0) { throw 'git commit failed in the MagenSec repo.' }
   git -C $Repo pull -q --rebase --autostash
   if ($LASTEXITCODE -ne 0) { throw 'git pull --rebase failed in the MagenSec repo; resolve it there, then push.' }
+  # Pushing HEAD would also publish whatever else is waiting there, so it is pushed only when it stands alone.
+  $branch = git -C $Repo branch --show-current
+  $ahead = git -C $Repo rev-list --count origin/main..HEAD
+  if ($branch -ne 'main' -or $ahead -ne '1') {
+    Write-Host "   Committed, not pushed: the MagenSec repo is on '$branch' with $ahead commits that are not on origin/main. Push them there when they are ready."
+    return
+  }
   git -C $Repo push -q origin HEAD:main
   if ($LASTEXITCODE -ne 0) { throw 'git push failed in the MagenSec repo.' }
   Write-Host "   Pushed 'Record $Which release' ($release)."

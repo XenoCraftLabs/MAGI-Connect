@@ -106,7 +106,7 @@ ids (time plus hash) are not used: the directory and `/plugin update` compare se
 
 | Command | What it does |
 |---|---|
-| `./build.ps1 deploy` | In the MagenSec repo, `npm run deploy:test` (snapshots the code into a release and deploys it to Test). Then checks `/healthz` and `/readyz` on `test-portal` and `api-test`, and commits and pushes only `infra/releases/latest.txt` and `infra/secrets.manifest.json` as "Record test release" |
+| `./build.ps1 deploy` | In the MagenSec repo, `npm run deploy:test` (snapshots the code into a release and deploys it to Test). Then checks `/healthz` and `/readyz` on `test-portal` and `api-test`, and commits only `infra/releases/latest.txt` and `infra/secrets.manifest.json` as "Record test release". It pushes that commit when it is the only one waiting on `main`; otherwise it says so and leaves the push to you |
 | `./build.ps1` | Builds and installs `magensec-test` to try against Test |
 | `./build.ps1 release` | Checks the plugin can be published (clean tree, unused tag), asks once, then `npm run deploy:prod` (promotes the release that is on Test, unchanged), checks `portal` health, commits "Record prod release", and runs `publish` |
 
